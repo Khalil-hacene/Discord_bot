@@ -3,6 +3,7 @@ Discord Bot
 A Discord bot built with discord.py, featuring welcome messages, role management, moderation, and a few utility/fun commands.
 
 **Features**
+
 Welcome messages — DMs new members when they join
 Message filtering — automatically deletes messages containing certain words and replies with a warning
 Role management — assign or remove a custom role from yourself
