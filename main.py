@@ -111,6 +111,7 @@ intents.members =  True
 bot = commands.Bot(command_prefix='!', intents=intents)
 
 role = "GOAT"
+ban_words = ["shit", "fuck", "fuck you", "idiot", "retarde"]
 
 @bot.event
 async def on_ready():
@@ -124,10 +125,14 @@ async def on_member_join(member):
 async def on_message(message):
     if message.author == bot.user:
         return
-    
-    if "nikmok" in message.content.lower():
-        await message.delete()
-        await message.channel.send(f"{message.author.mention} - mty7ch kho, zyir rohk")
+    for word in ban_words:
+        if word in message.content.lower():
+            try:
+                await message.delete()
+            except discord.NotFound:
+                pass
+            await message.channel.send(f"{message.author.mention} - mty7ch kho, zyir rohk")
+            break
     
     await bot.process_commands(message)
 
